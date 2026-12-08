@@ -1087,6 +1087,16 @@ function renderAdmin(){
     </div>
   </div>
   <div class="notice">Los cambios se guardan en <strong>este navegador</strong>. Para que todos los vean, usa "Exportar" y actualiza el archivo en GitHub.</div>`;
+  if(EXTRA.length){
+    h+=`<div style="margin-bottom:1.2rem"><p style="font-size:.88rem;color:var(--muted);margin-bottom:.3rem">Secciones extra:</p>`;
+    EXTRA.forEach(c=>{
+      h+=`<div class="admin-row">
+        <span class="admin-row-title">${esc(c.name)}</span>
+        <button class="btn btn-sm btn-del" onclick="delCat('${c.id}')">Eliminar</button>
+      </div>`;
+    });
+    h+='</div>';
+  }
   if(!sorted.length) return h+`<p style="color:var(--muted);font-style:italic;padding:.5rem">Sin cantos todavía.</p>`;
   for(const s of sorted)
     h+=`<div class="admin-row">
