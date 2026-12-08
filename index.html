@@ -1210,9 +1210,13 @@ function showExport(){
           y sube el número de <code>VERSION</code> (de <code>"v1"</code> a <code>"v2"</code>, etc.)
           para que todos los usuarios reciban los cantos actualizados.
         </p>
+        <p style="font-size:.88rem;font-weight:700;margin-top:.6rem">1. Cantos (para SEED):</p>
         <div class="export-box" id="expbox">${esc(json)}</div>
+        <p style="font-size:.88rem;font-weight:700;margin-top:.6rem">2. Secciones extra (para SEED_CATS):</p>
+        <div class="export-box" id="expbox2" style="max-height:120px">${esc(JSON.stringify(EXTRA,null,2))}</div>
         <div class="modal-actions">
-          <button class="btn" onclick="copyExp()">Copiar</button>
+          <button class="btn" onclick="copyExp()">Copiar cantos</button>
+          <button class="btn" onclick="copyExp2()">Copiar secciones</button>
           <button class="btn btn-pri" onclick="closeModal()">Cerrar</button>
         </div>
       </div>
@@ -1225,6 +1229,12 @@ function copyExp(){
     .catch(()=>alert('Selecciona el texto y cópialo manualmente.'));
 }
 
+function copyExp2(){
+  navigator.clipboard.writeText(JSON.stringify(EXTRA,null,2))
+    .then(()=>alert('¡Secciones copiadas!'))
+    .catch(()=>alert('Selecciona el texto y cópialo manualmente.'));
+}
+  
 /* ── INICIO ── */
 render();
 </script>
