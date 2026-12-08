@@ -841,6 +841,22 @@ const CATS = [
   {id:"salida",       name:"Salida"},
 ];
 
+/* ── Secciones extra (ej. Posadas) ── */
+const SEED_CATS = [];   /* aquí se pegan las secciones exportadas */
+
+function loadExtra(){
+  try{
+    if(localStorage.getItem('coro_v')===VERSION){
+      const d=localStorage.getItem('coro_cats');
+      if(d) return JSON.parse(d);
+    } else { localStorage.removeItem('coro_cats'); }
+  }catch(e){}
+  return [...SEED_CATS];
+}
+let EXTRA=loadExtra();
+function saveExtra(){ localStorage.setItem('coro_cats', JSON.stringify(EXTRA)); }
+EXTRA.forEach(c=>CATS.push(c));
+  
 /* ── Transposición ── */
 const SH = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const FL = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -950,7 +966,7 @@ function render(){
 /* ── VISTAS ── */
 function renderHome(){
   let h=`<p class="page-sub">Tiempo de la Misa</p><div class="cat-grid">`;
-  CATS.forEach((c,i)=>{
+  CATS.slice(0,10).forEach((c,i)=>{
     const cnt=songs.filter(s=>s.category===c.id).length;
     h+=`<div class="cat-card" onclick="go('category','${c.id}')">
       <div class="cat-num">${String(i+1).padStart(2,'0')}</div>
@@ -958,7 +974,20 @@ function renderHome(){
       <div class="cat-count">${cnt} canto${cnt!==1?'s':''}</div>
     </div>`;
   });
-  return h+'</div>';
+  h+='</div>';
+  if(EXTRA.length){
+    h+=`<p class="page-sub" style="margin-top:2rem">Otras secciones</p><div class="cat-grid">`;
+    EXTRA.forEach(c=>{
+      const cnt=songs.filter(s=>s.category===c.id).length;
+      h+=`<div class="cat-card" onclick="go('category','${c.id}')">
+        <div class="cat-num">✦</div>
+        <div class="cat-name">${esc(c.name)}</div>
+        <div class="cat-count">${cnt} canto${cnt!==1?'s':''}</div>
+      </div>`;
+    });
+    h+='</div>';
+  }
+  return h;
 }
 
 function renderCategory(){
@@ -1042,6 +1071,7 @@ function renderAdmin(){
     <h2>Panel de Admin</h2>
     <div style="display:flex;gap:.4rem;flex-wrap:wrap">
       <button class="btn btn-pri" onclick="openModal()">+ Agregar canto</button>
+      <button class="btn" onclick="addCat()">+ Agregar sección</button>
       <button class="btn" onclick="showExport()">Exportar</button>
       <button class="btn" onclick="adminOn=false;go('home')">Cerrar sesión</button>
     </div>
