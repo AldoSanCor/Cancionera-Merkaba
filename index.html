@@ -1162,6 +1162,21 @@ function delSong(sid){
 }
 
 function closeModal(){ document.getElementById('modal').innerHTML=''; }
+function addCat(){
+  const name=(prompt('Nombre de la nueva sección (ej. Posadas):')||'').trim();
+  if(!name) return;
+  if(CATS.some(c=>c.name.toLowerCase()===name.toLowerCase())){alert('Ya existe una sección con ese nombre.');return;}
+  const c={id:'x'+Date.now(), name};
+  EXTRA.push(c); CATS.push(c); saveExtra(); render();
+}
+
+function delCat(id){
+  if(songs.some(s=>s.category===id)){alert('Primero mueve o elimina los cantos de esta sección.');return;}
+  if(!confirm('¿Eliminar esta sección?'))return;
+  EXTRA=EXTRA.filter(c=>c.id!==id);
+  const i=CATS.findIndex(c=>c.id===id); if(i>-1) CATS.splice(i,1);
+  saveExtra(); render();
+}
 
 /* ── EXPORTAR ── */
 function showExport(){
