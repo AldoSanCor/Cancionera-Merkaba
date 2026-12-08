@@ -862,8 +862,18 @@ const SH = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const FL = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 
 function noteIdx(n){ let i=SH.indexOf(n); return i===-1?FL.indexOf(n):i; }
-function trNote(n,d){ const i=noteIdx(n); if(i===-1)return n; const j=((i+d)%12+12)%12; return d>=0?SH[j]:FL[j]; }
-function trChord(c,d){ if(!d)return c; const m=c.match(/^([A-G][#b]?)(.*)/); return m?trNote(m[1],d)+m[2]:c; }
+const NAMES_MAJ=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const NAMES_MIN=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'];
+function trNote(n,d,minor){ const i=noteIdx(n); if(i===-1)return n; const j=((i+d)%12+12)%12; return (minor?NAMES_MIN:NAMES_MAJ)[j]; }
+function trChord(c,d){
+  if(!d) return c;
+  const m=c.match(/^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?$/);
+  if(!m) return c;
+  const minor=/^m(?!aj)/.test(m[2]);
+  let out=trNote(m[1],d,minor)+m[2];
+  if(m[3]) out+='/'+trNote(m[3],d,minor);
+  return out;
+}
 
 /* ── Renderizado ── */
 function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
