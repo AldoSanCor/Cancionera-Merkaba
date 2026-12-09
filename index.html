@@ -1163,13 +1163,19 @@ function renderAdmin(){
     h+='</div>';
   }
   if(!sorted.length) return h+`<p style="color:var(--muted);font-style:italic;padding:.5rem">Sin cantos todavía.</p>`;
-  for(const s of sorted)
+    let lastCat=null;
+  for(const s of sorted){
+    if(s.category!==lastCat){
+      lastCat=s.category;
+      const n=sorted.filter(x=>x.category===lastCat).length;
+      h+=`<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--accent);margin:1.4rem 0 .3rem;padding-bottom:.25rem;border-bottom:2px solid var(--border)">${catName(lastCat)} <span style="font-size:.85rem;font-weight:400;color:var(--muted)">(${n})</span></h3>`;
+    }
     h+=`<div class="admin-row">
       <span class="admin-row-title">${esc(s.title)}</span>
-      <span class="admin-row-cat">${catName(s.category)}</span>
       <button class="btn btn-sm" onclick="openModal('${s.id}')">Editar</button>
       <button class="btn btn-sm btn-del" onclick="delSong('${s.id}')">Eliminar</button>
     </div>`;
+  }
   return h;
 }
 
