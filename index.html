@@ -1040,7 +1040,7 @@ function render(){
 
 /* ── VISTAS ── */
 function renderHome(){
-  let h=`<p class="page-sub">Tiempo de la Misa</p><div class="cat-grid">`;
+  let h=`<input type="search" id="search-in" placeholder="Buscar canto por título o letra..." oninput="doSearch(this.value)" style="width:100%;padding:.6rem .8rem;margin-bottom:1rem;border:1px solid var(--border);border-radius:6px;font-family:'Crimson Text',serif;font-size:1.05rem;background:var(--bg2);color:var(--text)"><div id="search-res" style="margin-bottom:1rem"></div><p class="page-sub">Tiempo de la Misa</p><div class="cat-grid">`;
   CATS.slice(0,10).forEach((c,i)=>{
     const cnt=songs.filter(s=>s.category===c.id).length;
     h+=`<div class="cat-card" onclick="go('category','${c.id}')">
@@ -1298,6 +1298,29 @@ function copyExp2(){
   navigator.clipboard.writeText(JSON.stringify(EXTRA,null,2))
     .then(()=>alert('¡Secciones copiadas!'))
     .catch(()=>alert('Selecciona el texto y cópialo manualmente.'));
+}
+/* ── Buscador ── */
+function norm(s){ return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+function plainLyrics(c){ return c.replace(/\[[^\]]*\]/g,'').replace(/^\*/gm,'').replace(/\s+/g,' '); }
+
+function doSearch(q){
+  const res=document.getElementById('search-res');
+  if(!res) return;
+  const n=norm(q.trim());
+  document.querySelectorAll('#root .cat-grid, #root .page-sub').forEach(e=>{ e.style.display=n?'none':''; });
+  if(!n){ res.innerHTML=''; return; }
+  const found=songs
+    .filter(s=>norm(s.title).includes(n)||norm(plainLyrics(s.content)).includes(n))
+    .sort((a,b)=>a.title.localeCompare(b.title,'es'));
+  if(!found.length){
+    res.innerHTML='<p style="color:var(--muted);font-style:italic">No se encontraron cantos.</p>';
+    return;
+  }
+  res.innerHTML='<ul class="song-list">'+found.map(s=>
+    `<li class="song-item" onclick="go('song','${s.category}','${s.id}')">
+      <span class="song-item-title">${esc(s.title)}</span>
+      <span class="admin-row-cat">${catName(s.category)}</span>
+    </li>`).join('')+'</ul>';
 }
   
 /* ── INICIO ── */
