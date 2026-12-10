@@ -109,6 +109,18 @@ main{max-width:1080px;margin:0 auto;padding:1.8rem 1.5rem}
 .export-box{background:#1e1e1e;color:#d4d4d4;font-family:'Courier New',monospace;font-size:.78rem;padding:.9rem 1rem;border-radius:5px;max-height:260px;overflow-y:auto;white-space:pre;margin:.6rem 0}
 .hint{font-size:.82rem;color:var(--muted);margin-top:.25rem;line-height:1.4}
 
+/* ── IMPRESIÓN ── */
+@media print{
+  :root{--bg:#fff;--bg2:#fff;--text:#000;--muted:#444;--chord:#8b1a1a;--accent:#000;--border:#ccc;--shadow:transparent}
+  body{background:#fff;color:#000}
+  header,#bc,.no-print,.transp-box,#modal,.song-hdr a{display:none!important}
+  main{max-width:none;padding:0}
+  .two-col{display:block}
+  .two-col>div:first-child{display:none}
+  .col-label{display:none}
+  .chord-line,.lyr-line{break-inside:avoid}
+}
+  
 /* ── RESPONSIVE ── */
 @media(max-width:680px){
   .two-col{grid-template-columns:1fr}
@@ -1085,7 +1097,7 @@ function renderSong(){
   const tv = tr===0?'Original': tr>0?`+${tr} semitonos`:`${tr} semitonos`;
   return `
     <div class="song-hdr">
-      <h2>${esc(s.title)}</h2>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem"><h2>${esc(s.title)}</h2><button class="btn btn-sm no-print" onclick="window.print()">🖨 Imprimir</button></div>
       <div class="s-cat">${catName(s.category)}${s.author?` · <span style="font-style:italic">${esc(s.author)}</span>`:''}</div>
       ${s.video?`<a href="${esc(s.video)}" target="_blank" class="btn btn-sm" style="display:inline-block;margin-top:.5rem;text-decoration:none">▶ Ver video</a>`:''}
       ${s.comment?`<p style="margin-top:.5rem;font-style:italic;color:var(--muted);font-size:.95rem">💬 ${esc(s.comment)}</p>`:''}
@@ -1099,7 +1111,7 @@ function renderSong(){
       <div>
         <div class="col-label">Letra y Acordes</div>
         ${renderLyrics(s.content,true,tr)}
-        <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">
+        <div class="no-print" style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">
           <span style="font-size:.88rem;color:var(--muted);font-family:'Cormorant Garamond',serif;font-weight:600">Tamaño:</span>
           <button class="btn btn-sm" onclick="chFont(-1)">A−</button>
           <button class="btn btn-sm" onclick="chFont(1)">A+</button>
@@ -1255,7 +1267,7 @@ function delSong(sid){
 
 function closeModal(){ document.getElementById('modal').innerHTML=''; }
 function addCat(){
-  const name=(prompt('Nombre de la nueva sección (ej. Posadas):')||'').trim();
+  const name=(prompt('Nombre de la nueva sección:')||'').trim();
   if(!name) return;
   if(CATS.some(c=>c.name.toLowerCase()===name.toLowerCase())){alert('Ya existe una sección con ese nombre.');return;}
   const c={id:'x'+Date.now(), name};
