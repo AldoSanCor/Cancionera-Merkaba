@@ -1,6 +1,3 @@
-window.CANTOS_DATA = {
-  version: "c1",
-  songs: CANTOS:
 [
   {
     "id": "1",
@@ -750,11 +747,4 @@ window.CANTOS_DATA = {
     "comment": "",
     "defaultTr": 0
   }
-],
-  cats: [
-  {
-    "id": "x1796764127935",
-    "name": "Posadas"
-  }
 ]
-};
