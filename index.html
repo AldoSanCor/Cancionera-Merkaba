@@ -139,14 +139,17 @@ main{max-width:1080px;margin:0 auto;padding:1.8rem 1.5rem}
 <div id="bc"></div>
 <main id="root"></main>
 <div id="modal"></div>
+<script src="cantos.js"></script>
 
 <script>
 /* ================================================================
    CONFIGURACIÓN — edita aquí para agregar cantos permanentemente
    ================================================================ */
-const VERSION = "v9";   // Cambia a "v2", "v3"... cada vez que actualices en GitHub
+const VERSION = window.CANTOS_DATA.version;
+const VERSION_OLD =
 
-const SEED = [
+const SEED = window.CANTOS_DATA.songs;
+const SEED_OLD = [
   {
     "id": "1",
     "title": "Hacia ti morada Santa",
@@ -915,7 +918,8 @@ const CATS = [
 ];
 
 /* ── Secciones extra (ej. Posadas) ── */
-const SEED_CATS = [
+const SEED_CATS = window.CANTOS_DATA.cats;
+const SEED_CATS_OLD = [
   {
     "id": "x1796764127935",
     "name": "Posadas"
