@@ -1317,6 +1317,7 @@ function showExport(){
         <div class="modal-actions">
           <button class="btn" onclick="copyExp()">Copiar cantos</button>
           <button class="btn" onclick="copyExp2()">Copiar secciones</button>
+          <button class="btn" onclick="copyFile()">Copiar cantos.js</button>
           <button class="btn btn-pri" onclick="closeModal()">Cerrar</button>
         </div>
       </div>
@@ -1503,7 +1504,12 @@ function drawRepModal(){
     </div>`;
   repFillSongs();
 }
-
+function copyFile(){
+  const txt='window.CANTOS_DATA = '+JSON.stringify({version:'c'+Date.now(),songs:songs,cats:EXTRA},null,2)+';\n';
+  navigator.clipboard.writeText(txt)
+    .then(()=>alert('¡Archivo copiado! Pégalo completo en cantos.js, en GitHub.'))
+    .catch(()=>alert('No se pudo copiar automáticamente.'));
+}
 /* ── INICIO ── */
 render();
 </script>
