@@ -2,7 +2,7 @@ const CACHE='cancionero-v1';
 
 self.addEventListener('install',e=>{
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html'])));
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./cantos.js'])));
 });
 
 self.addEventListener('activate',e=>{
