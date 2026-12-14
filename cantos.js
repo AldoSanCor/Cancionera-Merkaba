@@ -1,4 +1,6 @@
-[
+window.CANTOS_DATA = {
+  version: "c1",
+  songs: [
   {
     "id": "1",
     "title": "Hacia ti morada Santa",
@@ -747,4 +749,11 @@
     "comment": "",
     "defaultTr": 0
   }
+],
+  cats: [
+  {
+    "id": "x1796764127935",
+    "name": "Posadas"
+  }
 ]
+};
