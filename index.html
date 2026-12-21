@@ -1240,6 +1240,11 @@ function openModal(sid){
           <div>
             <div class="fg">
               <label>Letra y acordes</label>
+              <div style="margin:.3rem 0 .6rem">
+                <input type="file" id="ocrfile" accept="image/*" style="display:none" onchange="readImage(this)">
+                <button type="button" class="btn btn-sm" onclick="document.getElementById('ocrfile').click()">📷 Leer letra desde imagen</button>
+                <span id="ocrstatus" style="font-size:.85rem;color:var(--muted);margin-left:.5rem"></span>
+              </div>
               <textarea id="fco" style="min-height:450px" placeholder="[Em]Ejemplo de [G]letra aquí..."></textarea>
               <p class="hint">Acordes: escribe <strong>[Em]</strong> justo antes de la sílaba donde cambia el acorde. Línea en negrita: empieza la línea con <strong>*</strong>. Línea en blanco = nueva estrofa.</p>
             </div>
@@ -1511,6 +1516,41 @@ function copyFile(){
     .then(()=>alert('¡Archivo copiado! Pégalo completo en cantos.js, en GitHub.'))
     .catch(()=>alert('No se pudo copiar automáticamente.'));
 }
+
+/* ── Lector de letra desde imagen (OCR) ── */
+function loadOcr(){
+  return new Promise((ok,fail)=>{
+    if(window.Tesseract) return ok();
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    s.onload=()=>ok();
+    s.onerror=()=>fail(new Error('sin conexión'));
+    document.head.appendChild(s);
+  });
+}
+async function readImage(inp){
+  const f=inp.files&&inp.files[0]; if(!f) return;
+  const st=document.getElementById('ocrstatus');
+  st.textContent='Cargando lector...';
+  try{
+    await loadOcr();
+    const r=await Tesseract.recognize(f,'spa',{logger:m=>{
+      if(!st) return;
+      st.textContent=(m.status==='recognizing text')?'Leyendo... '+Math.round(m.progress*100)+'%':'Preparando...';
+    }});
+    const txt=r.data.text.replace(/\r/g,'').split('\n').map(l=>l.replace(/\s+$/,'')).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+    const ta=document.getElementById('fco');
+    if(!ta) return;
+    if(!txt){ st.textContent='No se encontró texto en la imagen.'; }
+    else{
+      ta.value=ta.value.trim()?ta.value.replace(/\s+$/,'')+'\n\n'+txt:txt;
+      st.textContent='Listo. Revisa la letra antes de guardar.';
+    }
+  }catch(e){
+    if(st) st.textContent='No se pudo leer la imagen. Se necesita internet.';
+  }
+  inp.value='';
+}  
   
 /* ── INICIO ── */
 render();
