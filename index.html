@@ -1243,6 +1243,7 @@ function openModal(sid){
               <div style="margin:.3rem 0 .6rem">
                 <input type="file" id="ocrfile" accept="image/*,application/pdf" style="display:none" onchange="readFile(this)">
                 <button type="button" class="btn btn-sm" onclick="document.getElementById('ocrfile').click()">📷 Leer letra desde imagen</button>
+                <button type="button" class="btn btn-sm" onclick="convertFormat()">🔄 Convertir formato</button>
                 <span id="ocrstatus" style="font-size:.85rem;color:var(--muted);margin-left:.5rem"></span>
               </div>
               <textarea id="fco" style="min-height:450px" placeholder="[Em]Ejemplo de [G]letra aquí..."></textarea>
@@ -1599,6 +1600,40 @@ async function readFile(inp){
     st.textContent='No se pudo leer el PDF. Se necesita internet.';
   }
   inp.value='';
+}
+
+/* ── Convertir formato (acordes encima de la letra → [Acorde]) ── */
+const CH_RE=/^[A-G][#b]?(?:maj|min|dim|aug|sus|add|m|M)?(?:\d{1,2})?(?:(?:sus|add|b|#)?\d{1,2})*(?:\/[A-G][#b]?)?$/;
+function isChordLine(l){
+  const t=l.trim().split(/\s+/);
+  return l.trim()!=='' && t.every(x=>CH_RE.test(x));
+}
+function convertFormat(){
+  const ta=document.getElementById('fco'); if(!ta) return;
+  const lines=ta.value.replace(/\r/g,'').replace(/\u00a0/g,' ').replace(/\t/g,'    ').split('\n');
+  if(!lines.some(isChordLine)){
+    alert('No encontré líneas de acordes encima de la letra. Pega el texto con los acordes en su propia línea, sobre la letra.');
+    return;
+  }
+  const out=[];
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i];
+    if(!isChordLine(l)){ out.push(l); continue; }
+    const toks=[...l.matchAll(/\S+/g)].map(m=>({c:m[0],p:m.index}));
+    const nx=lines[i+1];
+    if(nx!==undefined && nx.trim()!=='' && !isChordLine(nx)){
+      let lyr=nx;
+      for(let k=toks.length-1;k>=0;k--){
+        const t=toks[k];
+        if(lyr.length<t.p) lyr=lyr.padEnd(t.p,' ');
+        lyr=lyr.slice(0,t.p)+'['+t.c+']'+lyr.slice(t.p);
+      }
+      out.push(lyr); i++;
+    } else {
+      out.push(toks.map(t=>'['+t.c+']').join(' '));
+    }
+  }
+  ta.value=out.join('\n');
 }
   
 /* ── INICIO ── */
