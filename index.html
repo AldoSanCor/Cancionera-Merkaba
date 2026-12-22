@@ -1380,6 +1380,7 @@ function decodeRep(s){
   s=s.replace(/-/g,'+').replace(/_/g,'/');
   while(s.length%4) s+='=';
   const o=JSON.parse(decodeURIComponent(escape(atob(s))));
+  if(Array.isArray(o)) return expandRep(o);
   if(!o||!Array.isArray(o.i)) throw new Error('repertorio inválido');
   return {t:String(o.t||''), i:o.i.map(it=>({i:String(it.i),c:String(it.c),t:String(it.t||''),x:parseInt(it.x)||0,n:String(it.n||'')}))};
 }
@@ -1460,7 +1461,7 @@ function repClear(){
 function repLink(){
   repSync();
   if(!repDraft.i.length){ alert('Agrega al menos un canto.'); return; }
-  const url=location.href.split('#')[0]+'#rep='+encodeRep({t:repDraft.t,i:repDraft.i});
+  const url=location.href.split('#')[0]+'#rep='+encodeRep(shrinkRep(repDraft));
   const pub=new Set(SEED.map(s=>s.id));
   const falta=repDraft.i.filter(it=>!pub.has(it.i)).map(it=>it.t);
   const warn=falta.length?`<p class="notice" style="margin-top:.8rem">Estos cantos aún no están publicados en GitHub, así que quien abra el link no los verá: <strong>${falta.map(f=>esc(f)).join(', ')}</strong>.</p>`:'';
@@ -1675,6 +1676,23 @@ function adminFilter(q){
     window.scrollTo(0,0);
   });
 })();
+
+/* ── Link de repertorio corto ── */
+function shortId(id){ return /^[1-9]\d*$/.test(id)?parseInt(id,10).toString(36):'~'+id; }
+function longId(s){ return s[0]==='~'?s.slice(1):parseInt(s,36).toString(); }
+function shrinkRep(d){
+  return [d.t||'', ...d.i.map(it=>{
+    const id=shortId(it.i), x=it.x||0, n=it.n||'';
+    return n?[id,x,n]:(x?[id,x]:[id]);
+  })];
+}
+function expandRep(a){
+  return {t:String(a[0]||''), i:a.slice(1).map(it=>{
+    const id=longId(String(it[0]));
+    const s=songs.find(x=>x.id===id);
+    return {i:id,c:s?s.category:'',t:s?s.title:'',x:parseInt(it[1])||0,n:String(it[2]||'')};
+  })};
+}
   
 /* ── INICIO ── */
 render();
