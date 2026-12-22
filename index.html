@@ -1191,6 +1191,7 @@ function renderAdmin(){
     });
     h+='</div>';
   }
+  h+=`<input type="search" placeholder="Buscar canto por título o letra..." oninput="adminFilter(this.value)" style="width:100%;padding:.5rem .7rem;margin:.2rem 0 .4rem;border:1px solid var(--border);border-radius:6px;font-family:'Crimson Text',serif;font-size:1rem;background:var(--bg2);color:var(--text)"><p id="adm-none" style="display:none;color:var(--muted);font-style:italic;margin-top:.8rem">No se encontraron cantos.</p>`;
   if(!sorted.length) return h+`<p style="color:var(--muted);font-style:italic;padding:.5rem">Sin cantos todavía.</p>`;
     let lastCat=null;
   for(const s of sorted){
@@ -1200,7 +1201,7 @@ function renderAdmin(){
       h+=`<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--accent);margin:1.4rem 0 .3rem;padding-bottom:.25rem;border-bottom:2px solid var(--border)">${catName(lastCat)} <span style="font-size:.85rem;font-weight:400;color:var(--muted)">(${n})</span></h3>`;
     }
     h+=`<div class="admin-row">
-      <span class="admin-row-title">${esc(s.title)}</span>
+      <span class="admin-row-title" data-q="${qa(norm(s.title+' '+plainLyrics(s.content||'')))}">${esc(s.title)}</span>
       <button class="btn btn-sm" onclick="openModal('${s.id}')">Editar</button>
       <button class="btn btn-sm btn-del" onclick="delSong('${s.id}')">Eliminar</button>
     </div>`;
@@ -1634,6 +1635,22 @@ function convertFormat(){
     }
   }
   ta.value=out.join('\n');
+}
+
+function adminFilter(q){
+  const n=norm(q.trim());
+  let head=null, vis=0, total=0;
+  const fin=()=>{ if(head) head.style.display=(vis>0||!n)?'':'none'; };
+  document.querySelectorAll('#root h3, #root .admin-row-title[data-q]').forEach(el=>{
+    if(el.tagName==='H3'){ fin(); head=el; vis=0; return; }
+    const row=el.parentElement;
+    const ok=!n||el.dataset.q.includes(n);
+    row.style.display=ok?'':'none';
+    if(ok){ vis++; total++; }
+  });
+  fin();
+  const none=document.getElementById('adm-none');
+  if(none) none.style.display=(n&&!total)?'block':'none';
 }
   
 /* ── INICIO ── */
