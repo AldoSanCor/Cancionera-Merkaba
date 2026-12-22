@@ -1652,6 +1652,29 @@ function adminFilter(q){
   const none=document.getElementById('adm-none');
   if(none) none.style.display=(n&&!total)?'block':'none';
 }
+
+/* ── Botón "atrás" del dispositivo ── */
+(function(){
+  function snap(){ return {route:JSON.parse(JSON.stringify(route)),tr:tr}; }
+  ['go','goAdmin','showRep','openRepSong'].forEach(name=>{
+    const orig=window[name];
+    if(typeof orig!=='function') return;
+    window[name]=function(){
+      const r=orig.apply(this,arguments);
+      history.pushState(snap(),'');
+      return r;
+    };
+  });
+  history.replaceState(snap(),'');
+  window.addEventListener('popstate',e=>{
+    closeModal();
+    const st=e.state;
+    if(st&&st.route){ route=st.route; tr=st.tr||0; }
+    else { route={view:'home',cat:null,songId:null}; tr=0; loadRepFromHash(); }
+    render();
+    window.scrollTo(0,0);
+  });
+})();
   
 /* ── INICIO ── */
 render();
