@@ -1,5 +1,5 @@
 window.CANTOS_DATA = {
-  "version": "c1797459725029",
+  "version": "c1797973579569",
   "songs": [
     {
       "id": "1",
@@ -807,6 +807,56 @@ window.CANTOS_DATA = {
       "author": "",
       "video": "",
       "comment": "Nota: F",
+      "defaultTr": 0
+    },
+    {
+      "id": "1797878486979",
+      "title": "Ha traido la Esperanza",
+      "category": "comunion",
+      "content": "[Bm]Desde el cielo ha baj[A]ado\nla promesa celes[Em]tial\nes el hijo de Mar[G]ía\nque la b[A]endición traer[Bm]á\n\nA un rey han esper[A]ado\ncoronado de esplen[Em]dor\npero Dios se ha present[G]ado\npobre hum[A]ilde y reden[Bm]tor  [A] \n\n*[D]//Hoy la humanidad cel[A]ebra\n*y los ángeles ac[Em]laman\n*que el señor se hizo pres[G]ente\n*ha tra[A]ído la esper[D]anza.\n\n*Este niño indef[A]enso\n*acostado en el pe[Em]sebre\n*es el salvador del m[G]undo\n*y nos d[A]a vida per[Bm]enne//\n\nEl nos da la eucarist[A]ía\nalimento celest[Em]ial\nse ha quedado con nos[G]otros\nen un p[A]edazo de [Bm]pan\n\nNo olvidemos que ese n[A]iño\nsiendo Dios e inmor[Em]tal\nnos enseña a ser hum[G]ildes\ny procl[A]amar la verd[Bm]ad.",
+      "author": "Veronica Sanfilippo",
+      "video": "https://youtu.be/RP346thhB2o?si=p0-36oS5GSse6Vpu",
+      "comment": "",
+      "defaultTr": 0
+    },
+    {
+      "id": "1797886863912",
+      "title": "Esperando con María",
+      "category": "salida",
+      "content": "[Dm]El Señor ha estado grande a Jes[C]ús resuci[F]tó\ncon Ma[A7]ría sus hermanos enten[Gm]dieron que pa[A7]so\nComo el [Dm]viento que da vida El Es[C]píritu sopl[F]ó\ny aq[A7]uella fe incierta en firmeza se cambi[D]ó\n\n*Gloria al Se[D]ñor es nuestra espe[G]ranza\n*y con Mar[A]ía se hace vida tu pal[D]abra\n*Gloria al Se[D]ñor porque en el si[G]lencio\n*guardó la [A]fe sencilla y grande con a[D]mor\n\nPues sus [Dm]ojos se abrieron y tambi[C]én su coraz[F]ón\nla trist[A7]eza fue alegría, fue su [Gm]gozo el dol[A7]or\nespe[Dm]rando con María se llen[C]aron del Se[F]ñor\nporque D[A7]ios esta presente si esta limpio el coraz[D]ón\n\n*...CORO...\n\nNuestro [Dm]tiempo es tiempo nuevo cada [C]vez que sale el s[F]ol\ny escuc[A7]hamos su palabra fuerza [Gm]viva de su a[A7]mor\nque di[Dm]sipa las tinieblas y al[C]eja del tem[F]or\nse hacen f[A7]uertes nuestras manos con la madre del Señ[D]or\n",
+      "author": "Kairoi",
+      "video": "",
+      "comment": "",
+      "defaultTr": 0
+    },
+    {
+      "id": "1797959260416",
+      "title": "De la Virgen ha nacido",
+      "category": "entrada",
+      "content": "*De la V[E]irgen [B7]ha nac[E]ido,\n*el Niño que es Dios y R[B]ey;\n*viene a d[E]arnos n[B7]ueva v[E]ida,\n*todos nac[B7]emos en [E]Él.\n*//Se al[A]egran ci[B7]elos y ti[E]er[C#m]ra,\n*ve[F#m]nid, ven[B7]id a Bel[E]én//\n\nLa V[Em]irgen d[B7]e la espe[Em]ranza,\n[B7]a Dios concibió en su s[Em]eno;\nteji[C]endo fu[D]e con su s[G]angre,\n[B7]al infinito en su p[Em]echo.\n[B7]En la voz de los pro[Em]fetas,\n[B7]oyó los pasos del [Em]Verbo;\n[E7]que avanzaba cual gi[Am]gante,  [B7]\nde la eternidad al ti[Em]empo.",
+      "author": "Antonio Alcalde",
+      "video": "",
+      "comment": "",
+      "defaultTr": -2
+    },
+    {
+      "id": "1797963944817",
+      "title": "Magnificat",
+      "category": "salida",
+      "content": "[C]Proclama mi alma, la grandeza de Dios\nse alegra mi esp[C7]íritu, en Di[F]os mi S[G]alvad[C]or.\n[C]Porque ha mirado,\nla humildad de su si[Dm]erva.\nDesde ah[G]ora me f[F]elic[G]itar[C]án\n[Dm]todas l[G]as generaci[C]ones.\n\n*[F]Porque el poder[G]oso ha obr[C]ado\n*[F]y hace marav[G]illas en nos[C]otros.\n*[F]Grande [G]es su am[C]or para todos\n*[F]Grande [G]es su am[C]or y por siempre\n*[F]Grande [G]es su am[C]or... Uh...\n\n[C]Hace proezas, con su brazo\ncorrige a los soberbios y con t[F]odo el c[G]oraz[C]ón.\n[C]Levanta a los humildes,\nllena de bienes a los [Dm]pobres.\nSu prom[G]esa por si[F]empre d[G]urar[C]á\n[Dm]como d[G]ijo a nuestros p[C]adres.",
+      "author": "Kairoi",
+      "video": "",
+      "comment": "",
+      "defaultTr": 0
+    },
+    {
+      "id": "1797972581803",
+      "title": "Dijiste sí",
+      "category": "salida",
+      "content": "Dijiste [C]Sí y la tierra estalló de alegr[F]ía\nDijiste [G]Sí y en tu vientre latía div[C]ina la Salvaci[G]ón.\nHágase en m[F]í,de coraz[G]ón,\nla volun[Em]tad de mi Se[Am]ñor.\nque se c[D]umplan en mí cada día los sueños de [G]Dios.\n\nMar[C]ía, las tinieblas se harán medio[Am]día\na una sola palabra que d[F]igas,\nen tus labios alumbra ya el [G]Sol.\n\nMar[C]ía, la doncella que Dios prome[Am]tía,\nun volcán de ternura di[F]vina,\nprima[Dm]vera de un Dios Redent[G]or.  [A7]\n\nGabriel tembl[D]ó,conmovido con tanta bell[G]eza,\nMadre de D[A7]ios, cuélame en tu mirada de am[D]or de la Anunciac[A7]ión.\n\n//Hágase en m[G]í de coraz[A7]ón,\nLa volun[F#]tad de mi Se[Bm]ñor.\nQue se c[E]umplan en mi cada día\nlos sueños de D[A7]ios.\n\nMar[D]ía las tinieblas se harán medio[Bm]día\na una sola palabra que d[G]igas,\nen tus labios alumbra ya [A7]el Sol.\n\nMar[D]ía la doncella que Dios prome[Bm]tía\nun volcán de ternura div[G]ina,\nprima[Em]vera de Dios Redent[A7]or.//(Bis)\n \n(prima[Em]vera de D[A7]ios Redent[D]or)en Bis",
+      "author": "La Anunciación y Luispo",
+      "video": "",
+      "comment": "",
       "defaultTr": 0
     }
   ],
